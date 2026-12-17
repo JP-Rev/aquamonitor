@@ -19,6 +19,10 @@ Crea las tablas `pool_config`, `products` y `expenses`, habilita RLS con políti
 (la app no tiene login: es single-tenant a propósito) y carga la configuración y el catálogo
 inicial de productos. El script es idempotente: se puede volver a ejecutar sin duplicar datos.
 
+La base en uso es el proyecto Supabase administrado desde Bolt (lo que Bolt llama
+"Bolt Database"), el mismo que usa el deploy publicado. Un proyecto Supabase anterior quedó
+en desuso: la app no lo referencia y no debe reutilizarse sin migrar los datos primero.
+
 ## 2. Aplicación web
 
 ```bash
@@ -40,6 +44,9 @@ Otros comandos: `npm run typecheck` (TypeScript) y `npm run lint` (ESLint).
 
 `web/dist` es estático: se puede publicar en cualquier hosting (Bolt, Netlify, Nginx, etc.).
 `web/public/_redirects` deja todas las rutas apuntando a `index.html`.
+
+El deploy actual está en Bolt. Allí las variables `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`
+se cargan en la configuración del proyecto, no en el repositorio.
 
 Las variables `VITE_*` quedan embebidas en el bundle, por eso **solo** debe usarse la clave
 pública `anon`. Nunca la `service_role`.
