@@ -3,29 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#137a72" />
+    <meta name="theme-color" content="#0b1f33" />
     <title>Mi Piscina</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <meta property="og:image" content="https://bolt.new/static/og_default.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
   </head>
   <body>
-    <div class="app-shell">
-      <main id="main-content"></main>
-
-      <nav id="bottom-nav" class="bottom-nav" aria-label="Navegacion principal"></nav>
-    </div>
-
-    <dialog id="form-dialog">
-      <form id="dialog-form" method="dialog">
-        <div id="dialog-content"></div>
-        <div class="dialog-actions">
-          <button type="button" class="btn btn-secondary" id="dialog-cancel">Cancelar</button>
-          <button type="submit" class="btn btn-primary" id="dialog-submit">Guardar</button>
-        </div>
-      </form>
-    </dialog>
-
-    <div class="sync-status" id="sync-status" aria-live="polite">Conectando...</div>
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="./app.js"></script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

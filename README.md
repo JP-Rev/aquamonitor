@@ -1,37 +1,62 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# Mi Piscina / Aquamonitor
 
-# Mi Piscina
+Aplicación para cálculo de litros, dosis de productos, stock y gastos de mantenimiento de la pileta.
 
-Aplicación Android para cálculos, productos, stock y gastos de mantenimiento.
+El repositorio contiene dos clientes sobre la misma base de datos Supabase:
 
-## Run Locally
+- `app/` — aplicación Android (Kotlin + Jetpack Compose, caché local con Room).
+- `web/` — aplicación web (Vite + React + TypeScript + Tailwind), la versión publicada.
 
-**Prerequisitos:** [Android Studio](https://developer.android.com/studio)
+## 1. Base de datos (Supabase)
 
+En el panel de Supabase, **SQL Editor**, ejecutar:
 
-1. Abrí Android Studio y elegí **Open** sobre esta carpeta.
-2. Esperá a que Gradle sincronice el proyecto.
-3. Ejecutá la app en un emulador o dispositivo físico.
-
-## Configuración de Supabase
-
-1. En Supabase, abrí **SQL Editor** y ejecutá [`supabase/schema.sql`](supabase/schema.sql).
-2. El archivo `.env` del proyecto contiene el Project URL y la clave pública configurados.
-3. Volvé a sincronizar Gradle y ejecutá la app.
-
-La app usa Supabase como almacenamiento compartido y conserva Room como caché local. Si Supabase no está disponible, los datos siguen disponibles localmente.
-
-## Versión web
-
-La versión web se puede abrir en Chrome, Edge, Firefox o Safari. La navegación principal está en la barra inferior.
-
-Desde PowerShell, en esta carpeta, ejecutá:
-
-```powershell
-cd web
-npm start
+```
+supabase/migrations/20261217190210_create_mi_piscina_schema.sql
 ```
 
-Luego abrí `http://localhost:4173`.
+Crea las tablas `pool_config`, `products` y `expenses`, habilita RLS con políticas públicas
+(la app no tiene login: es single-tenant a propósito) y carga la configuración y el catálogo
+inicial de productos. El script es idempotente: se puede volver a ejecutar sin duplicar datos.
+
+## 2. Aplicación web
+
+```bash
+cd web
+cp .env.example .env     # completar VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY
+npm install
+npm run dev              # desarrollo: http://localhost:5173
+```
+
+Build de producción:
+
+```bash
+cd web
+npm run build            # genera web/dist
+npm run preview          # sirve el build para verificarlo
+```
+
+Otros comandos: `npm run typecheck` (TypeScript) y `npm run lint` (ESLint).
+
+`web/dist` es estático: se puede publicar en cualquier hosting (Bolt, Netlify, Nginx, etc.).
+`web/public/_redirects` deja todas las rutas apuntando a `index.html`.
+
+Las variables `VITE_*` quedan embebidas en el bundle, por eso **solo** debe usarse la clave
+pública `anon`. Nunca la `service_role`.
+
+Si la app no puede conectarse a Supabase, no falla: muestra el cartel **Modo local** y
+trabaja con los datos precargados en memoria.
+
+## 3. Aplicación Android
+
+**Prerequisito:** [Android Studio](https://developer.android.com/studio)
+
+1. Abrir Android Studio con **Open** sobre esta carpeta.
+2. Copiar `.env.example` a `.env` y completar `SUPABASE_URL` y `SUPABASE_KEY`.
+3. Sincronizar Gradle y ejecutar en un emulador o dispositivo.
+
+## Notas
+
+- `.env` y `web/.env` están ignorados por git. No commitear credenciales.
+- La app Android mantiene Room como caché local; si Supabase no está disponible, los datos
+  siguen estando en el dispositivo.
