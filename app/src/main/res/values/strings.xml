@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">Mi Piscina</string>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_calculator">Calculadora</string>
+    <string name="nav_products">Productos</string>
+    <string name="nav_expenses">Gastos</string>
+    <string name="water_check_cta">¿Cómo está tu agua?</string>
+    <string name="season_summer">Verano</string>
+    <string name="season_winter">Invierno</string>
+    <string name="apply_dose">Aplicar dosis</string>
+    <string name="restock_product">Reponer</string>
+    <string name="add_expense">Registrar gasto</string>
+    <string name="low_stock_warning">Stock insuficiente para la próxima dosis</string>
+</resources>

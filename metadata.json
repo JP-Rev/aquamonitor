@@ -1,0 +1,6 @@
+{
+  "name": "Mi Piscina",
+  "description": "Calculadora de litros, dosis de productos con equivalentes en tazas, control de stock, diagnóstico del agua y registro de gastos de la temporada.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
