@@ -16,6 +16,8 @@ interface PoolDao {
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun upsertPoolConfig(config: PoolConfigEntity)
+  @Query("DELETE FROM pool_config")
+  suspend fun clearPoolConfig()
 
   @Query("SELECT * FROM products ORDER BY category ASC, name ASC")
   fun observeProducts(): Flow<List<ProductEntity>>
@@ -28,6 +30,8 @@ interface PoolDao {
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun upsertProducts(products: List<ProductEntity>)
+  @Query("DELETE FROM products")
+  suspend fun clearProducts()
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun upsertProduct(product: ProductEntity)
@@ -37,9 +41,15 @@ interface PoolDao {
 
   @Query("SELECT * FROM expenses ORDER BY timestampMillis DESC")
   fun observeExpenses(): Flow<List<ExpenseEntity>>
+  @Query("SELECT * FROM expenses ORDER BY timestampMillis DESC")
+  suspend fun getExpensesOnce(): List<ExpenseEntity>
 
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun insertExpense(expense: ExpenseEntity): Long
+  @Insert(onConflict = OnConflictStrategy.REPLACE)
+  suspend fun insertExpenses(expenses: List<ExpenseEntity>)
+  @Query("DELETE FROM expenses")
+  suspend fun clearExpenses()
 
   @Query("DELETE FROM expenses WHERE id = :expenseId")
   suspend fun deleteExpenseById(expenseId: Long)

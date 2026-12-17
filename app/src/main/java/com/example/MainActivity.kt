@@ -52,7 +52,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.data.PoolDatabase
-import com.example.data.RoomPoolRepository
+import com.example.data.SupabasePoolRepository
 import com.example.ui.PoolUiEvent
 import com.example.ui.PoolViewModel
 import com.example.ui.components.WaterCheckDialog
@@ -115,7 +115,7 @@ class MainActivity : ComponentActivity() {
     enableEdgeToEdge()
 
     val database = PoolDatabase.getInstance(applicationContext)
-    val repository = RoomPoolRepository(database.poolDao())
+    val repository = SupabasePoolRepository(database.poolDao())
 
     setContent {
       MiPiscinaTheme {
